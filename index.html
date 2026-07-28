@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Velasco</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --line: #e3e6ea;
+    --accent: #2f6f4e;
+    --bg: #fbfbfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 40px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .tagline { font-size: 19px; color: var(--muted); margin: 0; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--muted); font-weight: 600; margin: 44px 0 16px;
+  }
+  p { margin: 0 0 16px; }
+  .project { border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; margin-bottom: 30px; }
+  .project h3 { font-size: 18px; margin: 0 0 6px; }
+  .project h3 a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .project h3 a:hover { border-bottom-color: var(--accent); }
+  .project p { color: var(--muted); font-size: 16px; margin: 0 0 8px; }
+  .stack { font-size: 15px; color: var(--muted); margin: 0; }
+  .stack strong { color: var(--ink); font-weight: 600; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  ul.plain li span { color: var(--muted); }
+  footer { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 520px) {
+    .wrap { padding: 48px 20px 72px; }
+    h1 { font-size: 28px; }
+    .tagline { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Ryan Velasco</h1>
+    <p class="tagline">Python, AI extraction, and workflow automation for messy real-world documents.</p>
+  </header>
+
+  <p>
+    My work starts where clean data ends. Blurry receipts from 2017, scanned PDFs, phone
+    photos taken at an angle, the documents somebody is currently reading one at a time and
+    retyping into a spreadsheet. I build the pipeline that reads them, extracts the fields,
+    flags what a human should actually look at, and refuses to guess when it cannot tell.
+  </p>
+  <p>
+    Before this I worked as a Web QA Officer, which is where the instinct came from. Finding
+    the input that breaks a system is the same skill as knowing which extracted value not
+    to trust.
+  </p>
+
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3><a href="https://github.com/sozinscomment/receipt-invoice-extractor">receipt-invoice-extractor</a></h3>
+    <p>
+      Turns receipts and invoices into a spreadsheet. Handles text PDFs, scanned PDFs, phone
+      photos and iPhone HEIC, with preprocessing for contrast and rotation. Two interchangeable
+      engines behind one interface: a free offline rule-based engine, and a Gemini vision engine
+      with request pacing, exponential backoff, and checkpoint caching so a failed run does not
+      re-spend API quota. Duplicates are detected by content hash and by vendor, date and total.
+      Uncertain extractions are flagged rather than guessed at.
+    </p>
+    <p>
+      Tested against 44 real receipts spanning 2017 to 2025, including faded and blurred
+      originals. The vision engine read 100% of vendor names, 95% of totals, and 82% of dates
+      correctly. The date gap is what the review console exists to close.
+    </p>
+    <p class="stack"><strong>Python</strong>, Gemini vision API, Tesseract OCR, pytest</p>
+  </div>
+
+  <div class="project">
+    <h3><a href="https://github.com/sozinscomment/receipt-review-automation">receipt-review-automation</a></h3>
+    <p>
+      The automation layer on top of the extractor, and a human-in-the-loop review workflow
+      end to end. A Google Drive folder is polled every 15 minutes by an n8n workflow, each
+      new file is posted to a FastAPI wrapper around the extraction pipeline, results and
+      flags are stored, and a dashboard shows run history. Slack is notified only when
+      something is actually flagged, so an empty run stays quiet.
+    </p>
+    <p>
+      The README documents its own limits as clearly as its features: duplicate detection is
+      per-batch rather than historical, the demo runs locally, and the dashboard is unauthenticated
+      and therefore development-only.
+    </p>
+    <p class="stack"><strong>n8n</strong>, FastAPI, SQLite, Google Drive, Slack, pytest</p>
+  </div>
+
+  <div class="project">
+    <h3><a href="https://github.com/sozinscomment/breakout-strategy-backtester">breakout-strategy-backtester</a></h3>
+    <p>
+      A workflow-formalization case study rather than a product. It takes a set of trading rules
+      that previously lived in someone's head and makes them explicit and configurable in YAML,
+      with no strategy logic hardcoded anywhere. Candle-by-candle playback with speed control
+      and a manual mode for approving or skipping each detected signal. Synthetic data only,
+      and not trading advice.
+    </p>
+    <p class="stack"><strong>Python</strong>, Plotly Dash, YAML config, pytest</p>
+  </div>
+
+  <h2>How I work</h2>
+  <ul class="plain">
+    <li>Specification first. <span>Decisions are written down and argued before code exists.</span></li>
+    <li>Handover documents. <span>Every project can be picked up cold by somebody else.</span></li>
+    <li>Configuration over hardcoding. <span>Rules live in config files, not scattered through the source.</span></li>
+    <li>No secrets in repositories. <span>Every integration is treated as public facing.</span></li>
+    <li>Honest limits. <span>Known gaps go in the README, not in a footnote nobody reads.</span></li>
+  </ul>
+
+  <h2>Currently</h2>
+  <p>
+    Building a review console that closes the loop on extraction accuracy, measured two ways
+    and never merged: against a public labelled dataset, and against what reviewers actually
+    corrected. Alongside that, working through the Microsoft Power Platform and CRM tooling
+    that keeps appearing next to this kind of automation work.
+  </p>
+
+  <footer>
+    <a href="https://github.com/sozinscomment">github.com/sozinscomment</a>
+  </footer>
+
+</div>
+</body>
+</html>
